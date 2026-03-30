@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بنك الأسئلة - ميدترم 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --health-primary: #0f4c75;
+    --health-accent: #1b9aaa;
+    --health-light: #e8f4f8;
+    --health-glow: #1b9aaa33;
+    --research-primary: #2d1b69;
+    --research-accent: #8e44ad;
+    --research-light: #f3eafd;
+    --research-glow: #8e44ad33;
+    --correct: #00b894;
+    --correct-bg: #e8fdf7;
+    --wrong: #d63031;
+    --wrong-bg: #ffeaea;
+    --neutral: #636e72;
+    --bg: #f0f2f5;
+    --card: #ffffff;
+    --text: #2d3436;
+    --text-light: #636e72;
+    --border: #e0e0e0;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-hover: 0 8px 40px rgba(0,0,0,0.15);
+    --radius: 18px;
+    --radius-sm: 10px;
+  }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  .site-header {
+    background: linear-gradient(135deg, #0f4c75 0%, #1b9aaa 50%, #2d1b69 100%);
+    padding: 28px 20px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .site-header h1 {
+    font-size: clamp(22px, 5vw, 34px);
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.5px;
+    position: relative;
+  }
+  .site-header p {
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+    margin-top: 6px;
+    font-family: 'Tajawal', sans-serif;
+    position: relative;
+  }
+
+  .tabs-wrapper {
+    display: flex;
+    gap: 0;
+    margin: 24px auto 0;
+    max-width: 520px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50px;
+    padding: 5px;
+    position: relative;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 12px 18px;
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .tab-btn.active {
+    background: #fff;
+    color: var(--health-primary);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  }
+  .tab-btn[data-tab="research"].active { color: var(--research-primary); }
+  .tab-icon { font-size: 16px; }
+
+  .header-bottom {
+    height: 30px;
+    background: var(--bg);
+    border-radius: 30px 30px 0 0;
+    margin-top: 20px;
+  }
+
+  .main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 10px 16px 60px;
+  }
+
+  .subject-panel {
+    display: none;
+    animation: fadeIn 0.35s ease;
+  }
+  .subject-panel.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .subject-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .health-badge {
+    background: linear-gradient(135deg, var(--health-primary), var(--health-accent));
+    color: #fff;
+  }
+  .research-badge {
+    background: linear-gradient(135deg, var(--research-primary), var(--research-accent));
+    color: #fff;
+  }
+  .badge-icon {
+    font-size: 28px;
+    background: rgba(255,255,255,0.2);
+    width: 50px; height: 50px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .badge-count {
+    margin-right: auto;
+    font-size: 13px;
+    font-weight: 400;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .question-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    transition: box-shadow 0.3s;
+  }
+  .question-card:hover { box-shadow: var(--shadow-hover); }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 20px 16px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .q-num {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900;
+    font-size: 15px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .health-panel .q-num {
+    background: var(--health-light);
+    color: var(--health-primary);
+  }
+  .research-panel .q-num {
+    background: var(--research-light);
+    color: var(--research-primary);
+  }
+  .q-text {
+    flex: 1;
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .q-arrow {
+    font-size: 18px;
+    color: var(--text-light);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .question-card.open .q-arrow { transform: rotate(180deg); }
+
+  .q-body {
+    display: none;
+    padding: 0 20px 20px;
+  }
+  .question-card.open .q-body { display: block; }
+
+  .options-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: #fafafa;
+    font-size: 14.5px;
+    line-height: 1.6;
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .option-item.correct {
+    border-color: var(--correct);
+    background: var(--correct-bg);
+    color: #00704a;
+    font-weight: 600;
+  }
+  .option-item.wrong {
+    border-color: #fab1a0;
+    background: var(--wrong-bg);
+    color: #c0392b;
+    text-decoration: line-through;
+    opacity: 0.75;
+  }
+  .opt-letter {
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .correct .opt-letter { background: var(--correct); color: #fff; }
+  .wrong .opt-letter { background: #fab1a0; color: #fff; }
+  .option-item:not(.correct):not(.wrong) .opt-letter {
+    background: var(--border);
+    color: var(--text-light);
+  }
+
+  .explanation-box {
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 1.8;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .health-panel .explanation-box {
+    background: var(--health-light);
+    border-right: 4px solid var(--health-accent);
+    color: var(--health-primary);
+  }
+  .research-panel .explanation-box {
+    background: var(--research-light);
+    border-right: 4px solid var(--research-accent);
+    color: var(--research-primary);
+  }
+  .explanation-box .exp-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+
+  .scroll-top {
+    position: fixed;
+    bottom: 24px;
+    left: 20px;
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--health-accent), var(--research-accent));
+    color: #fff;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+    z-index: 99;
+  }
+  .scroll-top:hover { transform: scale(1.1); }
+
+  .progress-bar-wrap {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+  .health-panel .progress-bar-fill { background: linear-gradient(90deg, var(--health-primary), var(--health-accent)); }
+  .research-panel .progress-bar-fill { background: linear-gradient(90deg, var(--research-primary), var(--research-accent)); }
+
+  @media(max-width: 500px) {
+    .tab-btn { font-size: 12px; padding: 10px 10px; }
+    .q-text { font-size: 14px; }
+    .option-item { font-size: 13.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>📚 بنك الأسئلة — ميدترم 2026</h1>
+  <p>اضغط على أي سؤال لعرض الإجابة والشرح</p>
+  <div class="tabs-wrapper">
+    <button class="tab-btn active" data-tab="health" onclick="switchTab('health')">
+      <span class="tab-icon">🏥</span> الصحة والسلامة المهنية
+    </button>
+    <button class="tab-btn" data-tab="research" onclick="switchTab('research')">
+      <span class="tab-icon">🔬</span> طرق البحث
+    </button>
+  </div>
+  <div class="header-bottom"></div>
+</header>
+
+<main class="main">
+
+  <!-- ═══════════════ HEALTH PANEL ═══════════════ -->
+  <div id="health" class="subject-panel health-panel active">
+
+    <div class="subject-badge health-badge">
+      <div class="badge-icon">🏥</div>
+      <div>
+        <div>الصحة والسلامة المهنية</div>
+        <div style="font-size:13px;font-weight:400;opacity:0.85">Occupational Health & Safety</div>
+      </div>
+      <div class="badge-count">16 سؤال</div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" style="width:100%"></div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">1</div>
+        <div class="q-text">Which of the following vaccine should be taken by the medical staff?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item correct"><span class="opt-letter">1</span> HBV vaccine</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> HCV vaccine</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> HIV vaccine</li>
+          <li class="option-item wrong"><span class="opt-letter">4</span> HAV vaccine</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span>HBV (Hepatitis B Virus) هو الفيروس الوحيد المتاح له لقاح فعّال يُعطى للعاملين في المجال الطبي لحمايتهم من الإصابة. لا يوجد لقاح لـ HCV أو HIV حتى الآن.</span></div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">2</div>
+        <div class="q-text">As regard occupational accidents, How many fatalities per year?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item wrong"><span class="opt-letter">1</span> 5 million per year</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> 4 million per year</li>
+          <li class="option-item correct"><span class="opt-letter">3</span> 2.3 million per year</li>
+          <li class="option-item wrong"><span class="opt-letter">4</span> 10 million per year</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span>وفقاً لمنظمة العمل الدولية (ILO)، تبلغ حوادث الوفاة الناجمة عن الحوادث المهنية والأمراض المرتبطة بالعمل حوالي <strong>2.3 مليون حالة سنوياً</strong> على مستوى العالم.</span></div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">3</div>
+        <div class="q-text">Which of the following is the percentage of hands and fingers injuries during work?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item correct"><span class="opt-letter">1</span> 32%</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> 100%</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> 10%</li>
+          <li class="option-item wrong"><span class="opt-letter">4</span> 5%</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span>إصابات اليدين والأصابع تمثل <strong>32%</strong> من إجمالي إصابات العمل، وهي الأعلى نسبةً بسبب التعرض المستمر للآلات والأدوات الحادة.</span></div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">4</div>
+        <div class="q-text">What is the percentage of hearing loss during work?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item wrong"><span class="opt-letter">1</span> 100%</li>
+          <li class="option-item correct"><span class="opt-letter">2</span> 22%</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> 5%</li>
+          <li class="option-item wrong"><span class="opt-letter">4</span> 44%</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span>نسبة فقدان السمع المرتبط بالعمل تبلغ <strong>22%</strong>، وذلك بسبب التعرض المزمن للضجيج الصناعي في بيئات العمل.</span></div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">5</div>
+        <div class="q-text">Which is correct for types of occupational hazards?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item wrong"><span class="opt-letter">1</span> Mechanical hazards</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> Physical hazards</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Biological hazards</li>
+          <li class="option-item correct"><span class="opt-letter">4</span> All the above</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span>أنواع المخاطر المهنية تشمل: <strong>ميكانيكية</strong> (آلات)، <strong>فيزيائية</strong> (ضوضاء، حرارة)، <strong>بيولوجية</strong> (بكتيريا، فيروسات)، كيميائية، إرغونومية، ونفسية اجتماعية.</span></div>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">6</div>
+        <div class="q-text">Which of the following is correct for mechanical hazards?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item wrong"><span class="opt-letter">1</span> Caused by machines</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> Due to floors</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Poor housing</li>
+          <li class="option-item correct"><span class="opt-letter">4</span> All the above</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span>المخاطر الميكانيكية تشمل جميع العوامل: الآلات غير المؤمّنة، الأرضيات المبللة أو غير المستوية، والبنية التحتية السيئة — كلها مصادر للإصابة.</span></div>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">7</div>
+        <div class="q-text">What are the effects of mechanical hazards?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item wrong"><span class="opt-letter">1</span> Death</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> Bruises</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Cuts, wounds, fingers loss</li>
+          <li class="option-item correct"><span class="opt-letter">4</span> All the above</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span>المخاطر الميكانيكية قد تؤدي إلى طيف واسع من الأضرار: من الكدمات البسيطة (Bruises) إلى الجروح والقطوع وفقدان الأصابع وصولاً إلى الوفاة.</span></div>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">8</div>
+        <div class="q-text">When is the workplace more productive?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item correct"><span class="opt-letter">1</span> Tidy neat workplace</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> Untidy</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Poor housing</li>
+          <li class="option-item wrong"><span class="opt-letter">4</span> Poor machine guarding</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span>بيئة العمل النظيفة والمنظمة (Tidy & Neat) تقلل الحوادث وترفع الإنتاجية؛ الفوضى وسوء الترتيب يزيدان احتمالية الإصابات ويقللان التركيز.</span></div>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">9</div>
+        <div class="q-text">Which is correct for physical hazards?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item wrong"><span class="opt-letter">1</span> Noise, vibration</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> The light</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Temperature</li>
+          <li class="option-item correct"><span class="opt-letter">4</span> All of the above</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span>المخاطر الفيزيائية (Physical Hazards) تشمل: الضوضاء، الاهتزاز، الإضاءة غير الملائمة، درجات الحرارة المرتفعة أو المنخفضة، والإشعاع.</span></div>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">10</div>
+        <div class="q-text">Which of the following is correct for major hazards for electricity?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item wrong"><span class="opt-letter">1</span> Shock</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> Death</li>
+          <li class="option-item correct"><span class="opt-letter">3</span> 1 + 2 (Shock & Death)</li>
+          <li class="option-item wrong"><span class="opt-letter">4</span> First degree burn</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span>الخطرين الرئيسيين للكهرباء في مكان العمل هما: <strong>الصدمة الكهربائية (Shock)</strong> والتي قد تتطور إلى <strong>الوفاة (Death)</strong>. الحروق من الدرجة الأولى تعتبر من الآثار الأقل خطورة وليست ضمن المخاطر الرئيسية.</span></div>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">11</div>
+        <div class="q-text">Which of the following is correct for chemical hazards effects?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item wrong"><span class="opt-letter">1</span> Skin irritation</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> Cancer</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Genetic disorders</li>
+          <li class="option-item correct"><span class="opt-letter">4</span> All the above</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span>المواد الكيميائية في بيئة العمل تسبب: تهيج الجلد والجهاز التنفسي، السرطانات (خاصة سرطان الرئة والجلد)، واضطرابات جينية تنتقل للأجيال القادمة.</span></div>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">12</div>
+        <div class="q-text">Repetitive Strain Injuries (RSI) and Musculoskeletal Disorders (MSD) are called what type of occupational hazards?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item wrong"><span class="opt-letter">1</span> Social hazards</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> Mechanical</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Chemical</li>
+          <li class="option-item correct"><span class="opt-letter">4</span> Ergonomic</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span><strong>الإرغونوميا (Ergonomic Hazards)</strong> تتعلق بتصميم بيئة العمل. الحركات المتكررة والأوضاع غير السليمة تسبب RSI وMSD — أمراض تصيب العضلات والعظام والأوتار.</span></div>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">13</div>
+        <div class="q-text">Stress is considered which type of occupational hazard?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item wrong"><span class="opt-letter">1</span> Mechanical</li>
+          <li class="option-item correct"><span class="opt-letter">2</span> Psychosocial</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Chemical</li>
+          <li class="option-item wrong"><span class="opt-letter">4</span> Physical</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span>الضغط النفسي (Stress) يُصنَّف ضمن <strong>المخاطر النفسية-الاجتماعية (Psychosocial Hazards)</strong>، وتشمل أيضاً التنمر، الإرهاق الوظيفي، وسوء العلاقات في بيئة العمل.</span></div>
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">14</div>
+        <div class="q-text">As regard ergonomic hazards, which of the following are the sources?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item wrong"><span class="opt-letter">1</span> Badly designed machine</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> Improper seating</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Proper seating</li>
+          <li class="option-item correct"><span class="opt-letter">4</span> 1 + 2</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span>مصادر المخاطر الإرغونومية: الآلات سيئة التصميم + الجلوس غير الصحيح. أما الجلوس السليم (Proper seating) فهو الحل، وليس مصدراً للخطر.</span></div>
+      </div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">15</div>
+        <div class="q-text">When is the workplace more productive? (repeated)</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item correct"><span class="opt-letter">1</span> Tidy neat workplace</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> Untidy</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Poor housing</li>
+          <li class="option-item wrong"><span class="opt-letter">4</span> Poor machine guarding</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span>نفس مفهوم السؤال 8 — بيئة العمل النظيفة والمنظمة تُنتج أعلى إنتاجية وأقل حوادث.</span></div>
+      </div>
+    </div>
+
+    <!-- Q16 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">16</div>
+        <div class="q-text">As regard ergonomic hazards, which of the following are the sources? (repeated)</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item correct"><span class="opt-letter">1</span> Badly designed machine</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> Tidy workplace</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Proper seating</li>
+          <li class="option-item wrong"><span class="opt-letter">4</span> Good housing</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span>في هذه النسخة من السؤال، الإجابة الصحيحة الوحيدة هي الآلة سيئة التصميم. الخيارات الأخرى (بيئة نظيفة، جلوس صحيح، سكن جيد) كلها عوامل إيجابية وليست مصادر خطر.</span></div>
+      </div>
+    </div>
+
+  </div><!-- end health panel -->
+
+  <!-- ═══════════════ RESEARCH PANEL ═══════════════ -->
+  <div id="research" class="subject-panel research-panel">
+
+    <div class="subject-badge research-badge">
+      <div class="badge-icon">🔬</div>
+      <div>
+        <div>طرق البحث العلمي</div>
+        <div style="font-size:13px;font-weight:400;opacity:0.85">Research Methods</div>
+      </div>
+      <div class="badge-count">14 سؤال</div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" style="width:100%"></div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">1</div>
+        <div class="q-text">Which of the following is the definition of sample?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item wrong"><span class="opt-letter">1</span> Results of research</li>
+          <li class="option-item correct"><span class="opt-letter">2</span> Selected number of individual cases or research subjects drawn from a larger population for a specific study</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Outcome of research</li>
+          <li class="option-item wrong"><span class="opt-letter">4</span> Equal motivation</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span><strong>العينة (Sample)</strong> هي مجموعة مختارة من أفراد أو حالات من مجتمع أكبر (Population) لإجراء دراسة معينة عليها، بدلاً من دراسة المجتمع كله.</span></div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">2</div>
+        <div class="q-text">As regard longitudinal study, which of the following is correct?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item wrong"><span class="opt-letter">1</span> Cannot be applied</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> Equal cross sectional study</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Snapshot study</li>
+          <li class="option-item correct"><span class="opt-letter">4</span> Study the specific population at different points of time</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span><strong>الدراسة الطولية (Longitudinal Study)</strong> تتابع نفس المجموعة على مدى فترات زمنية مختلفة. عكسها الدراسة المقطعية (Cross-sectional) التي تدرس لحظة واحدة فقط (Snapshot).</span></div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">3</div>
+        <div class="q-text">Which of the following is considered correct for quantitative data collection?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item correct"><span class="opt-letter">1</span> Numerical data collection</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> Cannot be counted</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Answers of open ended questions</li>
+          <li class="option-item wrong"><span class="opt-letter">4</span> Non numerical data collection</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span><strong>البيانات الكمية (Quantitative)</strong> = أرقام وإحصاءات قابلة للقياس والتحليل. أما البيانات النوعية (Qualitative) فهي وصفية وتشمل إجابات الأسئلة المفتوحة.</span></div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">4</div>
+        <div class="q-text">………… is the list of sources of information.</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item wrong"><span class="opt-letter">1</span> Operative list</li>
+          <li class="option-item correct"><span class="opt-letter">2</span> Reference list</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Waiting list</li>
+          <li class="option-item wrong"><span class="opt-letter">4</span> Search list</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span><strong>قائمة المراجع (Reference List)</strong> هي قائمة جميع المصادر التي استُخدمت في البحث العلمي، وتُذكر في نهاية الورقة البحثية.</span></div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">5</div>
+        <div class="q-text">Which is correct for snapshot study?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item correct"><span class="opt-letter">1</span> Cross sectional study</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> Longitudinal study</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Cohort study</li>
+          <li class="option-item wrong"><span class="opt-letter">4</span> Appropriate for rare cases</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span><strong>الدراسة المقطعية (Cross-Sectional)</strong> = "لقطة فورية" — تدرس المجتمع في نقطة زمنية واحدة. مناسبة لتقدير الانتشار ولكن لا تثبت السببية.</span></div>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">6</div>
+        <div class="q-text">Which of the following is correct for Response rate?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item wrong"><span class="opt-letter">1</span> Number of responses</li>
+          <li class="option-item correct"><span class="opt-letter">2</span> Percentage of the sample that returned the completed surveys</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Number of outcomes</li>
+          <li class="option-item wrong"><span class="opt-letter">4</span> Number of results</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span><strong>معدل الاستجابة (Response Rate)</strong> = نسبة الأفراد الذين أعادوا الاستبيانات المكتملة من إجمالي العينة. كلما ارتفع، كانت النتائج أكثر موثوقية.</span></div>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">7</div>
+        <div class="q-text">Quantitative study design measures which of the following?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item wrong"><span class="opt-letter">1</span> Beliefs</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> Attitude</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Outcome of research</li>
+          <li class="option-item correct"><span class="opt-letter">4</span> Magnitude of the problem</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span>البحث الكمي يقيس <strong>حجم ونطاق المشكلة (Magnitude)</strong> بأرقام دقيقة. بينما يقيس البحث النوعي المعتقدات والمواقف والتجارب الإنسانية.</span></div>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">8</div>
+        <div class="q-text">When do you conduct a cross sectional study?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item wrong"><span class="opt-letter">1</span> To estimate the prevalence of health condition</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> To estimate the behavior and risk factor of the disease</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> To learn about the characteristic of attitude of individuals</li>
+          <li class="option-item correct"><span class="opt-letter">4</span> All of the above</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span>الدراسة المقطعية مفيدة في حالات متعددة: تقدير انتشار الأمراض، دراسة عوامل الخطر، وفهم خصائص ومواقف الأفراد — كلها أهداف صحيحة.</span></div>
+      </div>
+    </div>
+
+    <!-- Q9 — UPDATED: correct = All of the above -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">9</div>
+        <div class="q-text">Which is correct for the median?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item wrong"><span class="opt-letter">1</span> The average</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> The mean</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Is the middle of a set of values</li>
+          <li class="option-item correct"><span class="opt-letter">4</span> All of the above</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span><strong>الوسيط (Median)</strong> هو القيمة الوسطى عند ترتيب البيانات تصاعدياً، ويُعدّ نوعاً من المتوسطات (Averages/Mean) بالمعنى العام — لذلك "All of the above" هي الإجابة الصحيحة.</span></div>
+      </div>
+    </div>
+
+    <!-- Q10 — UPDATED: correct = It is a quantitative research method -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">10</div>
+        <div class="q-text">Which of the following is correct for content analysis?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item correct"><span class="opt-letter">1</span> It is a quantitative research method to analyze the content</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> It is a qualitative method</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Quantitative and qualitative</li>
+          <li class="option-item wrong"><span class="opt-letter">4</span> Analysis the messages in random manner</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span><strong>تحليل المحتوى (Content Analysis)</strong> هو أساساً منهج بحثي كمي (Quantitative) يقوم على عدّ وتصنيف المحتوى بشكل منهجي وموضوعي لتحليل المواد التواصلية.</span></div>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">11</div>
+        <div class="q-text">Which of the following is correct for representative samples?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item correct"><span class="opt-letter">1</span> Samples which include cases or individuals from all subgroups of the targeted population</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> Samples which include cases from the same subgroups</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Not generalizable to the population</li>
+          <li class="option-item wrong"><span class="opt-letter">4</span> Equal non representative sample</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span><strong>العينة التمثيلية (Representative Sample)</strong> تعكس خصائص المجتمع الأصلي بكل فئاته، مما يسمح بتعميم النتائج على المجتمع كله بشكل موثوق.</span></div>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">12</div>
+        <div class="q-text">……… is a selected number of individual cases or research subjects drawn from a larger population for a specific study?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item wrong"><span class="opt-letter">1</span> Cross sectional study</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> SPSS</li>
+          <li class="option-item correct"><span class="opt-letter">3</span> Sample</li>
+          <li class="option-item wrong"><span class="opt-letter">4</span> Analysis</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span>نفس تعريف Q1 — <strong>العينة (Sample)</strong> هي المجموعة المختارة من المجتمع الأكبر لإجراء الدراسة عليها. تكرار التعريف يؤكد أهميته في الامتحان.</span></div>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">13</div>
+        <div class="q-text">……… defined as well defined group of individuals who share common characteristic or experience.</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item correct"><span class="opt-letter">1</span> Cohort study</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> Cross sectional study</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Descriptive study</li>
+          <li class="option-item wrong"><span class="opt-letter">4</span> Analytical study</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span><strong>دراسة الكوهورت (Cohort Study)</strong> تتابع مجموعة من الأفراد يتشاركون خاصية مشتركة (مثل نفس سنة الميلاد أو التعرض لنفس العامل) على مدى فترة زمنية.</span></div>
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="question-card" onclick="toggle(this)">
+      <div class="q-header">
+        <div class="q-num">14</div>
+        <div class="q-text">As regard SPSS (Statistical Package of Social Science), which of the following is correct?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="q-body">
+        <ul class="options-list">
+          <li class="option-item correct"><span class="opt-letter">1</span> Computer software</li>
+          <li class="option-item wrong"><span class="opt-letter">2</span> Paper document</li>
+          <li class="option-item wrong"><span class="opt-letter">3</span> Archive paper documents</li>
+          <li class="option-item wrong"><span class="opt-letter">4</span> Voice documents</li>
+        </ul>
+        <div class="explanation-box"><span class="exp-icon">💡</span><span><strong>SPSS</strong> = Statistical Package for the Social Sciences = برنامج حاسوبي متخصص في التحليل الإحصائي للبيانات البحثية، يُستخدم على نطاق واسع في البحوث الاجتماعية والصحية.</span></div>
+      </div>
+    </div>
+
+  </div><!-- end research panel -->
+
+</main>
+
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="للأعلى">↑</button>
+
+<script>
+  function switchTab(name) {
+    document.querySelectorAll('.subject-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(name).classList.add('active');
+    document.querySelector(`[data-tab="${name}"]`).classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  function toggle(card) {
+    const isOpen = card.classList.contains('open');
+    card.closest('.subject-panel').querySelectorAll('.question-card.open').forEach(c => {
+      if(c !== card) c.classList.remove('open');
+    });
+    card.classList.toggle('open', !isOpen);
+    if(!isOpen) {
+      setTimeout(() => card.scrollIntoView({behavior:'smooth', block:'nearest'}), 50);
+    }
+  }
+</script>
+</body>
+</html>
